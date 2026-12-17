@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقترح المتحف مقر جدة</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ورسمي وفخم، جولة متحفية لا عرض مبيعات
+   IDEA: الصفحة جولة داخل المتحف؛ الروشن يفتح كل قسم والكاميرا تقترب من كل جدار، والعميل يجرّب الإضاءة بنفسه
+   PICTURE: صور التصميم المفرّغة كبيرة، بنقاط مرقّمة صغيرة، ونقش شبّاك الروشن يرسم نفسه
+   COLOUR+TYPE: لوحة C02 (بني داكن، خشبي، حجري، بيج حجري، عاجي) كما في الغلاف؛ Noto Kufi Arabic للعناوين والنص (OFL)؛ أرقام لاتينية
+   LAYOUT: أقسام بعرض الشاشة، مشهد مثبّت للجولة، استوديو إضاءة بمعاينة ثابتة، معرض أفقي، وخطوات */
+/* لوحة C02 المعتمدة في الغلاف: #30231C #654831 #A68A68 #D7C5A9 #F7F0E5، والدرجات الأعمق مشتقة من البني الداكن للمشاهد السينمائية */
+:root{color-scheme:dark;--wood:#30231C;--ink:#30231C;--deep:#1c1410;--cu:#A68A68;--cu2:#D7C5A9;--sand:#F7F0E5;--sand2:#EADFCD;--sand3:#D7C5A9;--cream:#F7F0E5;--soft:#BFA888;--brown:#654831;--line:rgba(215,197,169,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--deep);color:var(--cream);font:16px/1.85 'Noto Kufi Arabic',Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,56px)}h3{font-size:clamp(20px,1.9vw,25px)}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(80px,12vh,140px) 0;position:relative}
+.sandy{background:radial-gradient(120% 80% at 85% 0%,#FBF7F1 0%,transparent 60%),linear-gradient(200deg,var(--sand) 0%,var(--sand2) 58%,var(--sand3) 100%);color:var(--ink)}
+.dark{background:radial-gradient(90% 70% at 15% 0%,#3a2a20 0%,transparent 60%),linear-gradient(180deg,#30231C,var(--wood))}
+.kick{font-family:'Noto Kufi Arabic';font-size:19px;color:var(--cu2);display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.kick::before{content:"";width:9px;height:9px;border:2px solid currentColor;transform:rotate(45deg)}
+.sandy .kick{color:var(--cu)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:58ch;margin-top:16px}
+.sandy .lead{color:var(--brown)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cu2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="arch" clipPathUnits="userSpaceOnUse"><path d="M6 118V38L40 6L74 38V118Z"/></clipPath>
+<symbol id="win" viewBox="0 0 80 124"><g clip-path="url(#arch)" fill="none" stroke="currentColor" stroke-width="3.2"><path pathLength="1" d="M-80 0l170 170M-60 0l170 170M-40 0l170 170M-20 0l170 170M0 0l170 170M20 0l170 170M40 0l170 170M60 0l170 170"/><path pathLength="1" d="M160 0L-10 170M140 0L-30 170M120 0L-50 170M100 0L-70 170M80 0L-90 170M60 0L-110 170M40 0L-130 170"/></g><path pathLength="1" d="M6 118V38L40 6L74 38V118Z" fill="none" stroke="currentColor" stroke-width="5"/></symbol>
+</defs></svg>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:50;height:60px;display:flex;align-items:center;gap:24px;padding:0 max(4vw,16px);background:rgba(28,20,16,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top b{font:600 17px 'Noto Kufi Arabic',sans-serif;white-space:nowrap}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:99px;white-space:nowrap;transition:color .3s,background .3s}
+.top nav a.on{color:var(--deep);background:var(--cu2)}
+.bar{position:absolute;bottom:-1px;right:0;height:2px;width:100%;background:var(--cu2);transform-origin:right;transform:scaleX(0)}
+.fs{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--soft);cursor:pointer;transition:color .3s,border-color .3s}
+.fs:hover,.fs:focus-visible{color:var(--cream);border-color:var(--cu2)}
+.fs svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}.idle .top{transform:translateY(-100%);opacity:0}
+.fs .x,:fullscreen .fs .o{display:none}:fullscreen .fs .x{display:block}
+@media(max-width:760px){.top b{display:none}.top nav{margin:0}}
+</style>
+<header class="top"><b data-t="header.1">متحف الأمن العام</b>
+<nav id="nav"><a href="#idea" data-t="nav.1">الفكرة</a><a href="#tour" data-t="nav.2">الجولة</a><a href="#identity" data-t="nav.3">الهوية</a><a href="#details" data-t="nav.4">التفاصيل</a><a href="#reveal" data-t="nav.5">الإضاءة</a><a href="#materials" data-t="nav.6">الخامات</a><a href="#views" data-t="nav.7">المناظير</a><a href="#model" data-t="nav.9">المجسّم</a><a href="#end" data-t="nav.8">الخاتمة</a></nav>
+<button class="fs" id="fs" hidden aria-label="ملء الشاشة" title="ملء الشاشة"><svg class="o" viewBox="0 0 16 16"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg><svg class="x" viewBox="0 0 16 16"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+<i class="bar" id="bar"></i></header>
+<script>
+// زر ملء الشاشة يظهر فقط حيث يسمح المتصفح (لا يعمل في آيفون)
+// الشريط العلوي يختفي بعد ثوانٍ بلا حركة ويرجع مع تحريك الماوس أو اللمس أو Tab (أسهم العرض لا تُظهره كي لا يشوّش على التقديم)
+(()=>{const bar=document.querySelector('.top');let t;const wake=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{if(!bar.matches(':hover,:focus-within'))document.body.classList.add('idle')},2600)};
+addEventListener('pointermove',wake,{passive:true});addEventListener('touchstart',wake,{passive:true});addEventListener('keydown',e=>{if(e.key==='Tab')wake()});wake()})();
+(()=>{const b=document.getElementById('fs');if(!document.fullscreenEnabled)return;b.hidden=false;
+b.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+document.addEventListener('fullscreenchange',()=>{const t=document.fullscreenElement?'الخروج من ملء الشاشة':'ملء الشاشة';b.title=t;b.setAttribute('aria-label',t)})})();
+</script>
+
+<!-- HERO: التصور A «الظل المرسوم» (معتمد). ضوء يعبر الروشن فيسقط ظل شبكته على الجدار وعلى حروف العنوان -->
+<style>
+@property --cv-dx{syntax:'<length>';inherits:true;initial-value:0px}
+.hero{--cv-mx:0;--cv-my:0;--cv-tw:clamp(130px,12vw,260px);--cv-tile:var(--cv-tw) calc(var(--cv-tw)*2.1);--cv-ox:0px;--cv-oy:0px;
+ position:relative;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(80% 90% at 38% 60%,#3a2a20 0%,transparent 65%),linear-gradient(95deg,#17110d 0%,#241a14 30%,#30231C 60%,#2a1f19 100%);
+ animation:cv-drift 34s 3.6s ease-in-out infinite alternate}
+.cv-ph{position:absolute;inset:-4% -3% -20% 30%;background:url(img/roshan-room-hq.webp) 30% 8%/cover;filter:saturate(1.04) contrast(1.05) brightness(.92);
+ -webkit-mask:linear-gradient(270deg,#000 0 38%,rgba(0,0,0,.5) 66%,transparent 96%),linear-gradient(0deg,transparent 14%,#000 50%);-webkit-mask-composite:source-in;
+ mask:linear-gradient(270deg,#000 0 38%,rgba(0,0,0,.5) 66%,transparent 96%),linear-gradient(0deg,transparent 14%,#000 50%);mask-composite:intersect;
+ transform:translate(calc(var(--cv-mx)*-14px),calc(var(--cv-my)*-8px));animation:cv-in 3.4s cubic-bezier(.2,.7,.2,1) both,cv-push 40s 3.4s linear infinite alternate}
+@keyframes cv-in{from{opacity:0;scale:1.07}}
+@keyframes cv-push{to{scale:1.045}}
+.cv-sh{position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(45% 40% at 88% 16%,rgba(215,197,169,.16),transparent 70%),linear-gradient(180deg,rgba(23,17,13,.55),transparent 22%,transparent 62%,rgba(23,17,13,.9)),linear-gradient(90deg,transparent 55%,rgba(23,17,13,.25))}
+.cv-beam{position:absolute;inset:0;pointer-events:none;--cv-pool:radial-gradient(ellipse 34% 42% at 33% 50%,#000 25%,rgba(0,0,0,.45) 60%,transparent 100%);-webkit-mask:var(--cv-pool);mask:var(--cv-pool)}
+.cv-beam i{position:absolute;inset:0;animation:cv-glow 3.2s .7s cubic-bezier(.4,0,.2,1) both}
+@keyframes cv-glow{from{opacity:0;translate:4% -2%}}
+.cv-glow{background:radial-gradient(ellipse 40% 50% at 33% 50%,rgba(215,197,169,.13),rgba(166,138,104,.04) 60%,transparent 85%)}
+.cv-lat{background:var(--cv-light-wall) var(--cv-dx) calc(var(--cv-dx)*.5)/var(--cv-tile);filter:blur(.8px)}
+.cv-far{filter:blur(3px);opacity:.7;-webkit-mask:linear-gradient(270deg,transparent 40%,#000 75%);mask:linear-gradient(270deg,transparent 40%,#000 75%)}
+@keyframes cv-sweep{to{clip-path:inset(-50% -10% -70% -10%)}}
+@keyframes cv-drift{to{--cv-dx:calc(var(--cv-tw)*.14)}}
+.cv-t{position:absolute;left:clamp(18px,2.6vw,56px);top:50%;translate:0 -47%;text-align:left;font-family:'Noto Kufi Arabic',sans-serif;transform:translate(calc(var(--cv-mx)*6px),calc(var(--cv-my)*4px))}
+/* «مقترح متحف» و«مقر جدة»: أوضح، بوزن متوسط ولون عاجي وظل يفصلهما عن الخلفية */
+.cv-k,.cv-m{color:#F7F0E5;font-weight:500;text-shadow:0 2px 3px rgba(10,6,4,.55),0 6px 22px rgba(10,6,4,.7)}
+.cv-k{display:block;font-size:clamp(22px,2.8vw,54px);letter-spacing:.01em;animation:cv-up 1.4s 1.9s cubic-bezier(.2,.7,.2,1) both}
+.cv-h{position:relative;margin:.04em 0 .14em;font:900 clamp(58px,10.4vw,210px)/1 'Noto Kufi Arabic',sans-serif;text-wrap:nowrap}
+.cv-h span{display:block;white-space:nowrap}
+.cv-base{color:#BFA888;filter:drop-shadow(0 22px 34px rgba(8,5,3,.7));clip-path:inset(-50% -10% -70% 100%);animation:cv-sweep 2.2s 1s cubic-bezier(.55,0,.15,1) forwards}
+.cv-lit{position:absolute;inset:0;color:transparent;background:var(--cv-light-text) calc(var(--cv-ox) + var(--cv-dx)) calc(var(--cv-oy) + var(--cv-dx)*.5)/var(--cv-tile);-webkit-background-clip:text;background-clip:text;
+ -webkit-mask:linear-gradient(255deg,#000 30%,rgba(0,0,0,.6) 100%);mask:linear-gradient(255deg,#000 30%,rgba(0,0,0,.6) 100%);clip-path:inset(-50% -10% -70% 100%);animation:cv-sweep 2.6s 1.5s cubic-bezier(.55,0,.15,1) forwards}
+.cv-m{display:flex;align-items:center;gap:20px;justify-content:flex-end;font-size:clamp(20px,2.4vw,44px);animation:cv-up 1.4s 2.3s cubic-bezier(.2,.7,.2,1) both}
+.cv-m i{display:block;height:2px;width:clamp(56px,8vw,170px);background:linear-gradient(90deg,transparent,#D7C5A9);transform-origin:right;animation:cv-ln 1.6s 2.5s cubic-bezier(.6,0,.2,1) both}
+@keyframes cv-up{from{opacity:0;translate:0 22px}}
+@keyframes cv-ln{from{transform:scaleX(0)}}
+.cv-gr{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cv-vg{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 18vmax rgba(10,7,5,.55)}
+@media(min-aspect-ratio:21/10){.cv-ph{left:40%}}
+@media(max-width:760px){.cv-ph{inset:-2% -40% 34% -10%;-webkit-mask:linear-gradient(0deg,transparent 0,#000 40%);mask:linear-gradient(0deg,transparent 0,#000 40%)}
+ .cv-beam,.cv-glow{--cv-pool:radial-gradient(ellipse 90% 30% at 50% 78%,#000 30%,transparent 100%)}.cv-glow{background:radial-gradient(ellipse 80% 28% at 50% 78%,rgba(215,197,169,.14),transparent)}
+ .cv-t{left:20px;right:20px;top:auto;bottom:8svh;translate:none;transform:none}.cv-h{font-size:12.4vw}}
+@media(prefers-reduced-motion:reduce){.cv-base,.cv-lit{clip-path:none}}
+</style>
+<section class="hero" id="hero" data-name="الغلاف" aria-label="غلاف: مقترح متحف الأمن العام، مقر جدة">
+ <div class="cv-ph" role="img" aria-label="ركن الروشن من رندر المشروع"></div>
+ <div class="cv-sh"></div>
+ <div class="cv-beam" aria-hidden="true"><i class="cv-glow"></i><i class="cv-lat cv-far"></i><i class="cv-lat"></i></div>
+ <div class="cv-t">
+  <span class="cv-k">مقترح متحف</span>
+  <h1 class="cv-h" aria-label="الأمن العام"><span class="cv-base" aria-hidden="true">الأمـــن العـــام</span><span class="cv-lit" aria-hidden="true">الأمـــن العـــام</span></h1>
+  <div class="cv-m"><span>مقر جدة</span><i></i></div>
+ </div>
+ <div class="cv-vg"></div><div class="cv-gr"></div>
+</section>
+<script>
+{
+// ضلفة الروشن كما في الرندر: قمة مدببة وشبكة معيّنات 45°. القضبان تُطرح من الضوء
+const d1=[...Array(14)].map((_,k)=>`M${-140+k*20} 0l220 220`).join(''),d2=[...Array(14)].map((_,k)=>`M${220-k*20} 0L${-k*20} 220`).join(''),P='M8 146V40L45 8L82 40V146Z';
+const tile=(fill,blur)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='150' viewBox='0 0 90 150' preserveAspectRatio='none'><defs><clipPath id='c'><path d='${P}'/></clipPath><filter id='f'><feGaussianBlur stdDeviation='${blur}'/></filter><mask id='k'><rect width='90' height='150' fill='white'/><g filter='url(%23f)'><g clip-path='url(%23c)' stroke='black' stroke-width='4' fill='none'><path d='${d1}'/><path d='${d2}'/></g><path d='${P}' fill='none' stroke='black' stroke-width='6'/></g></mask></defs><rect width='90' height='150' fill='${fill}' mask='url(%23k)'/></svg>")`;
+const hero=document.getElementById('hero'),hs=hero.style,lit=hero.querySelector('.cv-lit');
+hs.setProperty('--cv-light-text',tile('%23F7F0E5',1.2));hs.setProperty('--cv-light-wall',tile('rgba(215,197,169,.16)',2));
+// يحاذي ظل الحروف مع ظل الجدار (نفس النقش بإحداثيات الغلاف)
+const align=()=>{const h=hero.getBoundingClientRect(),b=lit.getBoundingClientRect();hs.setProperty('--cv-ox',(h.left-b.left)+'px');hs.setProperty('--cv-oy',(h.top-b.top)+'px')};
+new ResizeObserver(align).observe(hero);document.fonts.ready.then(align);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(pointer:fine)').matches){let raf;hero.addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{hs.setProperty('--cv-mx',(e.clientX/innerWidth-.5).toFixed(3));hs.setProperty('--cv-my',(e.clientY/innerHeight-.5).toFixed(3))})})}
+}
+</script>
+
+<!-- IDEA: شريط الروشن الحقيقي أعلى تكوين تحريري عاجي (خيار 4 = 1 + 3) -->
+<style>
+.idea4{position:relative;overflow:clip;color:var(--ink);background:radial-gradient(90% 70% at 90% 0%,#fff 0%,transparent 60%),linear-gradient(200deg,var(--sand),var(--sand2) 70%,var(--sand3))}
+.i4-strip{display:block;width:118%;max-width:none;margin:0 -9%;filter:contrast(1.04) drop-shadow(0 24px 22px rgba(48,35,28,.28));
+ -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 14%);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 14%);mask-composite:intersect}
+.idea4>.wrap{padding-top:clamp(20px,3vw,48px)}
+.idea4 h2{font-size:clamp(38px,5.2vw,80px);font-weight:900;line-height:1.25;max-width:16ch}
+.idea4 h2 em{font-style:normal;color:var(--brown)}
+.idea4 .lead{font-size:clamp(18px,1.5vw,22px)}
+.i4-cols{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);gap:clamp(18px,2.6vw,40px);margin-top:clamp(50px,8vh,90px)}
+.i4-bar{background:repeating-linear-gradient(45deg,var(--cu) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,var(--cu) 0 2px,transparent 2px 9px);clip-path:polygon(0 8px,50% 0,100% 8px,100% 100%,0 100%)}
+.i4-bar.in{opacity:.55}
+.i4-cols .n{display:block;font:300 15px 'Noto Kufi Arabic';color:var(--cu);direction:ltr;text-align:right;margin-bottom:6px}
+.i4-cols p{color:#4d3a2c;margin-top:8px}
+.i4-stats{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);gap:0 clamp(18px,2.6vw,40px);margin-top:clamp(44px,7vh,80px);padding:clamp(30px,5vh,50px) 0 clamp(50px,7vh,80px);border-top:1px solid rgba(101,72,49,.22)}
+.i4-stats>div:nth-child(2){grid-column:3}.i4-stats>div:nth-child(3){grid-column:5}
+.i4-stats span{display:block;margin-top:10px}
+.i4-stats b{display:block;font:300 clamp(56px,7vw,112px)/.95 'Noto Kufi Arabic';color:transparent;-webkit-text-stroke:1.4px var(--brown);direction:ltr;text-align:right}
+.i4-stats span{font-weight:500;color:var(--brown)}
+.i4-wood{height:18px;background:url(img/tex-wood.webp) center/cover;filter:brightness(.8)}
+@media(max-width:820px){.i4-cols{grid-template-columns:1fr}.i4-bar{height:14px;clip-path:none}.i4-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.i4-stats>div:nth-child(n){grid-column:auto}}
+</style>
+<section class="idea4 sandy" id="idea" data-name="الفكرة">
+<img class="i4-strip" src="img/roshan.webp" alt="الروشن من رندر المشروع">
+<div class="wrap">
+<p class="kick rv" data-t="idea.1">فكرة التصميم</p>
+<h2 class="rv" style="--d:.1s" data-t="idea.2">هوية المتحف بلغة <em>الروشن الحجازي</em></h2>
+<p class="lead rv" style="--d:.2s" data-t="idea.3">المقر في جدة، فاستُلهم التصميم من فن: الروشن الحجازي. فن الروشن يعطي المتحف طابع المكان، ويجمع الهوية والشاشة وصور القيادات في مشهد واحد.</p>
+<div class="i4-cols">
+<div class="rv" style="--d:.1s"><span class="n">01</span><h3 data-t="idea.4">طابع جدة</h3><p data-t="idea.5">عنصر واحد متصل يعطي المتحف طابع المكان.</p></div>
+<i class="i4-bar rv" style="--d:.15s"></i>
+<div class="rv" style="--d:.25s"><span class="n">02</span><h3 data-t="idea.6">الهوية في المقدمة</h3><p data-t="idea.7">شعارا الأمن العام ووزارة الداخلية ثابتان، والمحتوى يتحرك بينهما.</p></div>
+<i class="i4-bar rv" style="--d:.3s"></i>
+<div class="rv" style="--d:.4s"><span class="n">03</span><h3 data-t="idea.8">ضوء دافئ بلا وهج</h3><p data-t="idea.9">مصادر مخفية تبرز الخشب والإطارات ولا يراها الزائر.</p></div>
+</div>
+<div class="i4-stats rv">
+<div><b data-c="2" data-t="idea.14">0</b><span data-t="idea.10">جداران في ركن واحد</span></div>
+<div><b data-c="3" data-t="idea.15">0</b><span data-t="idea.11">صور للقيادات</span></div>
+<div><b data-c="3" data-t="idea.16">0</b><span data-t="idea.12">خامات فقط</span></div>
+</div>
+</div><div class="i4-wood"></div></section>
+
+<!-- TOUR (pinned): الكاميرا في عتمة الخشب، حزمة ضوء علوية وبركة ضوء على الأرض، وضوء دافئ يتبع كل جزء -->
+<style>
+@property --sx{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --sy{syntax:'<percentage>';inherits:true;initial-value:50%}
+.tour{height:500vh;background:#241a14}
+.tour .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr;align-items:center;align-content:center;gap:clamp(14px,3vh,30px);padding:80px 0 40px;overflow:hidden;
+ background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(10,7,5,.6)),linear-gradient(180deg,#17110d,#241a14 50%,#17110d)}
+/* المشهد بعرض الشاشة، ويصغر في الشاشات القصيرة ليبقى النص ظاهرًا تحته */
+.t1-scene{position:relative;width:min(100vw,(100svh - 330px)*2.413);justify-self:center}
+.t1-beam{position:absolute;left:0;right:0;top:-60vh;bottom:18%;pointer-events:none;filter:blur(40px)}
+.t1-beam i{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(215,197,169,.06) 50%,rgba(215,197,169,.12));clip-path:polygon(40% 0,60% 0,96% 100%,4% 100%)}
+.t1-scene::after{content:"";position:absolute;left:-6%;right:-6%;top:80%;height:34%;pointer-events:none;background:radial-gradient(48% 42% at 50% 30%,rgba(215,197,169,.2),rgba(166,138,104,.07) 55%,transparent 75%)}
+.stage{position:relative;z-index:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cam{position:relative;aspect-ratio:1800/746;transition:transform 1.4s cubic-bezier(.6,.05,.25,1),transform-origin 1.4s cubic-bezier(.6,.05,.25,1)}
+.cam img{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.t1-dim,.t1-warm{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.1s,--sx 1.4s cubic-bezier(.6,.05,.25,1),--sy 1.4s cubic-bezier(.6,.05,.25,1)}
+.t1-dim{background:radial-gradient(70% 80% at var(--sx) var(--sy),transparent 30%,rgba(15,10,7,.38) 75%,rgba(15,10,7,.55))}
+.t1-warm{background:radial-gradient(28% 36% at var(--sx) var(--sy),rgba(255,214,160,.16),transparent 75%);mix-blend-mode:screen}
+.stage.on>.t1-dim,.stage.on>.t1-warm{opacity:1}
+.txs{position:relative;display:grid;align-self:start;padding:0 calc(max(0px,(100vw - 1240px)/2) + max(5vw,18px))}
+.tx{grid-area:1/1;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s;pointer-events:none}
+.tx.on{opacity:1;transform:none}
+.tx h2{font-size:clamp(30px,3.6vw,52px)}
+.tx p{color:var(--cu2);margin-top:14px;font-size:18px;max-width:34ch}
+.t1-ind{grid-row:2;justify-self:start;margin:22px -6px 0 0;display:flex;align-items:center}
+.t1-ind button{position:relative;width:30px;height:32px;padding:0;border:0;background:none;cursor:pointer;transition:width .7s cubic-bezier(.6,.05,.25,1)}
+.t1-ind button::before,.t1-ind button i{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;margin-top:-1px}
+.t1-ind button::before{background:rgba(215,197,169,.25);transition:background .3s}
+.t1-ind button i{background:var(--cu2);transform-origin:right;transform:scaleX(var(--f,0))}
+.t1-ind button.done i{background:var(--cu)}
+.t1-ind button.on{width:68px}
+.t1-ind button:hover::before{background:rgba(215,197,169,.5)}
+.t1-ind button::after{content:attr(aria-label);position:absolute;bottom:100%;right:0;white-space:nowrap;font-size:13px;color:var(--cu2);background:rgba(23,17,13,.85);border:1px solid rgba(166,138,104,.35);padding:4px 10px;opacity:0;translate:0 4px;transition:opacity .25s,translate .25s;pointer-events:none}
+.t1-ind button:hover::after,.t1-ind button:focus-visible::after{opacity:1;translate:0 0}
+.t1-ind button:focus-visible{outline:2px solid var(--cu2);outline-offset:-4px}
+@media(max-width:860px){.tour .pin{grid-template-columns:1fr;align-content:center;padding-top:76px}.txs{align-self:auto}.t1-beam{top:-30vh}}
+@media(prefers-reduced-motion:reduce){.cam,.t1-dim,.t1-warm,.t1-ind button{transition:none}}
+</style>
+<section class="tour" id="tour" data-name="الجولة">
+<div class="pin">
+<div class="t1-scene"><div class="t1-beam" aria-hidden="true"><i></i></div><div class="stage" id="stage"><div class="cam" id="cam">
+<img src="img/pavilion.webp" alt="المتحف كاملاً من زاوية جانبية">
+</div><i class="t1-dim"></i><i class="t1-warm"></i></div></div>
+<div class="txs">
+<div class="tx on"><p class="kick" data-t="tour.1">جولة في المتحف</p><h2 data-t="tour.2">جداران يلتقيان في الركن</h2><p data-t="tour.3">مرّر للأسفل، والكاميرا تقترب من كل جزء.</p></div>
+<div class="tx"><h2 data-t="tour.4">الروشن الحجازي</h2><p data-t="tour.5">فن الروشن الحجازي يتوّج الجدارين، ويعطي المكان طابع جدة.</p></div>
+<div class="tx"><h2 data-t="tour.6">جدار الشاشة</h2><p data-t="tour.7">تعرض الجهود والإنجازات والفعاليات مثل اليوم الوطني وغيرها، وتعرض الخطط وقت المهام مثل مهام الحج ورمضان.</p></div>
+<div class="tx"><h2 data-t="tour.8">جدار القيادات</h2><p data-t="tour.9">ثلاث صور في إطارات موحّدة خلف واجهة زجاجية.</p></div>
+<div class="tx"><h2 data-t="tour.10">أعمدة الشبك</h2><p data-t="tour.11">عمودان من الشبك الخشبي المتقاطع على جانبي الشاشة، يحملان شعاري الأمن العام ووزارة الداخلية.</p></div>
+<nav class="t1-ind" id="tind" aria-label="محطات الجولة"></nav>
+</div>
+</div>
+</section>
+
+<!-- IDENTITY -->
+<style>
+/* الهوية · خيار 2: نافذة حقيقية من الروشن ← رمزها المرسوم، والألوان مجموعتا خشب وحجر */
+.ident{background:linear-gradient(180deg,var(--deep),#2a1f18)}
+.id2-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,2.4vw,36px);align-items:center;margin-top:clamp(36px,6vh,60px)}
+.id2-ph{aspect-ratio:250/387;background:url(img/win-crop.webp) center/cover;border:1px solid var(--line)}
+.id2-sym{aspect-ratio:250/387;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 30%,#3a2a20,var(--wood));border:1px solid var(--line);color:var(--cu2)}
+.id2-sym svg{width:62%;aspect-ratio:80/124;height:auto}
+.id2-sym path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease-out .5s}
+.in .id2-sym path{stroke-dashoffset:0}
+.id2-pair .lead{margin:0;align-self:end}
+.id2-types{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(56px,8vh,90px)}
+.id2-type{background:rgba(247,240,229,.04);border-top:3px solid var(--cu);padding:24px 28px}
+.id2-type small{color:var(--cu2);font-size:14px}
+.id2-type .s{font:900 clamp(36px,4.8vw,64px)/1.2 'Noto Kufi Arabic',sans-serif;margin-top:6px}
+.id2-type p.b{font-size:20px;margin-top:6px}
+.id2-mats{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(18px,2.4vw,32px);margin-top:36px}
+.id2-mat{display:grid;gap:10px;align-content:start}
+.id2-row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.id2-stone .id2-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.id2-tex{height:22px;background:url(img/tex-wood.webp) center/cover;filter:brightness(.85)}
+.id2-stone .id2-tex{background:linear-gradient(270deg,#A68A68,#D7C5A9 42%,#F7F0E5);filter:none}
+.id2-chip i{display:block;height:clamp(120px,20vh,190px);border:1px solid var(--line);transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--g,0s)}
+.in .id2-chip i{transform:none}
+.id2-chip h3{margin-top:12px;font-size:19px;padding-inline:10px}.id2-chip p{font-size:13px;color:var(--soft);direction:ltr;text-align:right;padding-inline:10px}
+.id2-note{color:var(--soft);margin-top:22px}
+/* ربط الصورة بالرمز: حدود النافذة الحقيقية تُرسم فوق الصورة ويتوهّج الرمز معها */
+.id2-ph{position:relative;cursor:pointer}
+.id2-ph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.id2-ph path{fill:none;stroke:var(--cream);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(247,240,229,.55));transition:stroke-dashoffset 1.2s ease-out}
+.id2-on .id2-ph path{stroke-dashoffset:0}
+.id2-ph:focus-visible{outline:2px solid var(--cu2);outline-offset:3px}
+.id2-sym{transition:border-color .6s,box-shadow .6s}.id2-sym svg{transition:color .6s,filter .6s}
+.id2-on .id2-sym{border-color:rgba(247,240,229,.5);box-shadow:0 0 40px -10px rgba(215,197,169,.35)}
+.id2-on .id2-sym svg{color:var(--cream);filter:drop-shadow(0 0 6px rgba(247,240,229,.45))}
+@media(max-width:860px){.id2-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.id2-pair .lead{grid-column:1/-1}.id2-types,.id2-mats{grid-template-columns:1fr}}
+</style>
+<section class="band ident" id="identity" data-name="الهوية"><div class="wrap">
+<p class="kick rv" data-t="identity.1">الهوية البصرية</p>
+<h2 class="rv" style="--d:.1s" data-t="identity.2">نقش من الروشن، وخط واحد بأوزان متعددة</h2>
+<div class="id2-pair rv" style="--d:.2s">
+<div class="id2-ph" role="img" tabindex="0" aria-label="نافذة من روشن المشروع"><svg viewBox="0 0 250 387" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M45 352V150L112 28L196 120V351Z"/></svg></div>
+<div class="id2-sym"><svg aria-hidden="true"><use href="#win"/></svg></div>
+<p class="lead" data-t="identity.3">نافذة برأس مدبّب وشبك متقاطع، من روشن المشروع نفسه، تتكرر في الأيقونات والخلفيات.</p>
+</div>
+<div class="id2-types">
+<div class="id2-type rv"><small data-t="identity.4">خط العناوين · Noto Kufi Arabic</small><p class="s" data-t="identity.5">هوية المتحف</p></div>
+<div class="id2-type rv" style="--d:.1s"><small data-t="identity.6">خط النصوص · Noto Kufi Arabic</small><p class="b" data-t="identity.7">نص واضح ومريح على الشاشات واللوحات الإرشادية.</p></div>
+</div>
+<div class="rv" style="margin-top:clamp(64px,10vh,110px)"><p class="kick" data-t="identity.8">الألوان</p><h2 data-t="identity.9">خشب الروشن وتدرّج الألوان</h2></div>
+<div class="id2-mats rv">
+<div class="id2-mat"><div class="id2-row"><div class="id2-chip"><i style="background:#30231C;--g:0.15s"></i><h3 data-t="identity.10">بني داكن</h3><p data-t="identity.11">#30231C</p></div><div class="id2-chip"><i style="background:#654831;--g:0.25s"></i><h3 data-t="identity.12">بني خشبي</h3><p data-t="identity.13">#654831</p></div></div><i class="id2-tex" aria-hidden="true"></i></div>
+<div class="id2-mat id2-stone"><div class="id2-row"><div class="id2-chip"><i style="background:#A68A68;--g:0.35s"></i><h3 data-t="identity.14">بني حجري</h3><p data-t="identity.15">#A68A68</p></div><div class="id2-chip"><i style="background:#D7C5A9;--g:0.45s"></i><h3 data-t="identity.16">بيج حجري</h3><p data-t="identity.17">#D7C5A9</p></div><div class="id2-chip"><i style="background:#F7F0E5;--g:0.55s"></i><h3 data-t="identity.18">عاجي</h3><p data-t="identity.19">#F7F0E5</p></div></div><i class="id2-tex" aria-hidden="true"></i></div>
+</div>
+<p class="id2-note rv" data-t="identity.20"><b style="color:var(--cream)">التدرّج الحجري</b> من العاجي إلى البيج للخلفيات الفاتحة، والبني الحجري للتفاصيل.</p>
+</div></section>
+<script>
+{const pair=document.querySelector('.id2-pair'),ph=pair.querySelector('.id2-ph');
+const on=v=>pair.classList.toggle('id2-on',v);
+ph.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on(true)});
+ph.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')on(false)});
+ph.addEventListener('click',()=>on(!pair.classList.contains('id2-on')));
+ph.addEventListener('focus',()=>{if(ph.matches(':focus-visible'))on(true)});ph.addEventListener('blur',()=>on(false));
+// تلميح مرة واحدة عند الظهور: تُرسم الحدود ثم تختفي، ليعرف الزائر أن الصورة تتفاعل
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{on(true);setTimeout(()=>{if(!ph.matches(':hover,:focus'))on(false)},2200)},1400)}},{threshold:.5}).observe(ph);}
+</script>
+
+<!-- DETAILS -->
+<style>
+/* التفاصيل: اختيار الجزء يرسم حدوده فوق الصورة، بنفس حركة الهوية */
+.dz-d{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.dz-d.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.dz-d.flip .dz-pic{order:2}
+.dz-pic{position:relative}
+.dz-pic img{display:block;width:100%;height:auto}
+.dz-pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dz-pic .hit *{fill:transparent;stroke:transparent;stroke-width:28px;stroke-dasharray:none;pointer-events:all;cursor:pointer}
+.dz-pic g:not(.hit) *{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-in}
+.dz-pic .u *{stroke:var(--ink);stroke-width:5;opacity:.55}
+.dz-pic .o *{stroke:var(--cream);stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(247,240,229,.7))}
+.dz-pic g.on *{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease-out}
+.dz-pts{display:grid;margin-top:26px}
+.dz-pt{display:block;position:relative;cursor:pointer;padding:14px 18px 14px 0;border-top:1px solid rgba(101,72,49,.15)}
+.dz-pt::before,.dz-pt::after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:3px;background:#D7C5A9}
+.dz-pt::after{background:var(--brown);transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.dz-pt.on::after{transform:none}
+.dz-pt h3{font-size:20px;transition:color .3s}.dz-pt p{color:var(--brown);font-size:15px}
+.dz-pt:not(.on):hover h3{color:var(--brown)}
+.sub2{margin-top:clamp(90px,14vh,150px)}
+@media(max-width:860px){.dz-d,.dz-d.flip{grid-template-columns:1fr}.dz-d.flip .dz-pic{order:0}.dz-pic{position:sticky;top:60px;z-index:2}}
+</style>
+<section class="band sandy" id="details" data-name="التفاصيل"><div class="wrap">
+<div class="dz-d">
+<div class="dz-pic rv"><img src="img/roshan.webp" alt="الروشن من زاوية جانبية عند الركن"><svg viewBox="0 0 1920 700" preserveAspectRatio="none" aria-hidden="true"><g data-k="0"><g class="u"><path pathLength="1" d="M259 399L1920 4L1920 108L259 444Z"/></g><g class="o"><path pathLength="1" d="M259 399L1920 4L1920 108L259 444Z"/></g></g><g data-k="1"><g class="u"><path pathLength="1" d="M1056 252L1469 191L1469 509L1056 551Z"/></g><g class="o"><path pathLength="1" d="M1056 252L1469 191L1469 509L1056 551Z"/></g></g><g data-k="2"><g class="u"><path pathLength="1" d="M1486 302L1559 192L1647 276"/></g><g class="o"><path pathLength="1" d="M1486 302L1559 192L1647 276"/></g></g><g data-k="3"><g class="u"><path pathLength="1" d="M1651 273L1722 159L1824 242L1837 455L1665 474Z"/></g><g class="o"><path pathLength="1" d="M1651 273L1722 159L1824 242L1837 455L1665 474Z"/></g></g><g data-k="4"><g class="u"><path pathLength="1" d="M58 357L259 396L461 360L461 637L259 676L58 651Z"/></g><g class="o"><path pathLength="1" d="M58 357L259 396L461 360L461 637L259 676L58 651Z"/></g></g><g class="hit"><path data-k="1" d="M1056 252L1469 191L1469 509L1056 551Z"/><path data-k="0" d="M259 399L1920 4L1920 108L259 444Z"/><path data-k="4" d="M58 357L259 396L461 360L461 637L259 676L58 651Z"/><path data-k="3" d="M1651 273L1722 159L1824 242L1837 455L1665 474Z"/><path data-k="2" d="M1486 302L1559 192L1647 276Z"/></g></svg></div>
+<div><p class="kick rv" data-t="details.1">الروشن الحجازي</p><h2 class="rv" style="--d:.1s" data-t="details.2">كيف يتكوّن الروشن</h2>
+<div class="dz-pts rv" style="--d:.2s"><div class="dz-pt" role="button" tabindex="0" data-k="0"><h3 data-t="details.3">الكرنيش</h3><p data-t="details.4">إطار علوي متدرّج، وتحته الإضاءة المخفية.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="1"><h3 data-t="details.5">اللوح</h3><p data-t="details.6">وحدة متكررة بثلاث نوافذ على طول الجدار.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="2"><h3 data-t="details.7">الرأس المدبّب</h3><p data-t="details.8">كل نافذة تنتهي بقوس حجازي مدبّب.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="3"><h3 data-t="details.9">الشبك المتقاطع</h3><p data-t="details.10">قضبان متقاطعة يمرّ منها الضوء.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="4"><h3 data-t="details.11">الامتداد</h3><p data-t="details.12">يمتد من جدار إلى جدار بدون انقطاع.</p></div></div></div></div>
+<div class="dz-d flip sub2">
+<div class="dz-pic rv"><img src="img/screen.webp" alt="جدار الشاشة مع الشعارين وأعمدة الشبك والروشن"><svg viewBox="0 0 1800 1180" preserveAspectRatio="none" aria-hidden="true"><g data-k="0"><g class="u"><path pathLength="1" d="M238 415L1337 368L1337 953L239 867Z"/></g><g class="o"><path pathLength="1" d="M238 415L1337 368L1337 953L239 867Z"/></g></g><g data-k="1"><g class="u"><path pathLength="1" d="M342 319L1206 266L1206 360L342 413Z"/></g><g class="o"><path pathLength="1" d="M342 319L1206 266L1206 360L342 413Z"/></g></g><g data-k="2"><g class="u"><ellipse pathLength="1" cx="135" cy="656" rx="61" ry="73"/><ellipse pathLength="1" cx="1516" cy="686" rx="94" ry="90"/></g><g class="o"><ellipse pathLength="1" cx="135" cy="656" rx="61" ry="73"/><ellipse pathLength="1" cx="1516" cy="686" rx="94" ry="90"/></g></g><g data-k="3"><g class="u"><path pathLength="1" d="M90 201L1778 51L1778 189L90 323Z"/></g><g class="o"><path pathLength="1" d="M90 201L1778 51L1778 189L90 323Z"/></g></g><g class="hit"><path data-k="0" d="M238 415L1337 368L1337 953L239 867Z"/><path data-k="3" d="M90 201L1778 51L1778 189L90 323Z"/><path data-k="1" d="M342 319L1206 266L1206 360L342 413Z"/><ellipse data-k="2" cx="1516" cy="686" rx="94" ry="90"/><ellipse data-k="2" cx="135" cy="656" rx="61" ry="73"/></g></svg></div>
+<div><p class="kick rv" data-t="details.13">جدار الشاشة</p><h2 class="rv" style="--d:.1s" data-t="details.14">أول ما يراه الزائر</h2>
+<div class="dz-pts rv" style="--d:.2s"><div class="dz-pt" role="button" tabindex="0" data-k="0"><h3 data-t="details.15">الشاشة</h3><p data-t="details.16">في قلب الجدار، تعرض محتوى الأمن العام.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="1"><h3 data-t="details.17">العنوان</h3><p data-t="details.18">حروف بارزة، وبينها السيفان والنخلة.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="2"><h3 data-t="details.19">الشعاران</h3><p data-t="details.20">الأمن العام يساراً ووزارة الداخلية يميناً، على أعمدة الشبك.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="3"><h3 data-t="details.21">الروشن</h3><p data-t="details.22">يتوّج الجدار ويكمل على جدار القيادات.</p></div></div></div></div>
+<div class="dz-d sub2">
+<div class="dz-pic rv"><img src="img/portraits.webp" alt="جدار القيادات: ثلاث صور في إطارات موحّدة خلف واجهة زجاجية"><svg viewBox="0 0 1762 1291" preserveAspectRatio="none" aria-hidden="true"><g data-k="0"><g class="u"><path pathLength="1" d="M287 402L701 420L701 878L289 896Z"/><path pathLength="1" d="M833 427L1168 440L1168 853L833 869Z"/><path pathLength="1" d="M1272 449L1552 460L1552 833L1272 846Z"/><path pathLength="1" d="M257 962L1575 882"/></g><g class="o"><path pathLength="1" d="M287 402L701 420L701 878L289 896Z"/><path pathLength="1" d="M833 427L1168 440L1168 853L833 869Z"/><path pathLength="1" d="M1272 449L1552 460L1552 833L1272 846Z"/><path pathLength="1" d="M257 962L1575 882"/></g></g><g data-k="1"><g class="u"><path pathLength="1" d="M37 253L1711 369"/><path pathLength="1" d="M287 402L493 289L701 420"/><path pathLength="1" d="M833 427L1001 324L1168 440"/><path pathLength="1" d="M1272 449L1413 352L1552 460"/></g><g class="o"><path pathLength="1" d="M37 253L1711 369"/><path pathLength="1" d="M287 402L493 289L701 420"/><path pathLength="1" d="M833 427L1001 324L1168 440"/><path pathLength="1" d="M1272 449L1413 352L1552 460"/></g></g><g data-k="2"><g class="u"><path pathLength="1" d="M32 252L1718 367L1718 1072L32 1272Z"/></g><g class="o"><path pathLength="1" d="M32 252L1718 367L1718 1072L32 1272Z"/></g></g><g data-k="3"><g class="u"><path pathLength="1" d="M37 36L1718 213L1718 349L37 243Z"/></g><g class="o"><path pathLength="1" d="M37 36L1718 213L1718 349L37 243Z"/></g></g><g class="hit"><path data-k="2" d="M32 252L1718 367L1718 1072L32 1272Z"/><path data-k="3" d="M37 36L1718 213L1718 349L37 243Z"/><path data-k="0" d="M287 402L701 420L701 878L289 896Z"/><path data-k="0" d="M833 427L1168 440L1168 853L833 869Z"/><path data-k="0" d="M1272 449L1552 460L1552 833L1272 846Z"/><path data-k="1" d="M287 402L493 289L701 420Z"/><path data-k="1" d="M833 427L1001 324L1168 440Z"/><path data-k="1" d="M1272 449L1413 352L1552 460Z"/><path data-k="0" d="M257 962L1575 882Z"/><path data-k="1" d="M37 253L1711 369Z"/></g></svg></div>
+<div><p class="kick rv" data-t="details.23">جدار القيادات</p><h2 class="rv" style="--d:.1s" data-t="details.24">صور القيادات</h2>
+<div class="dz-pts rv" style="--d:.2s"><div class="dz-pt" role="button" tabindex="0" data-k="0"><h3 data-t="details.25">إطارات موحّدة</h3><p data-t="details.26">ثلاث صور بمقاس واحد على خط واحد، وتحتها رف خشبي.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="1"><h3 data-t="details.27">إضاءة لكل صورة</h3><p data-t="details.28">مصدر ضوء مخفي بزاوية تمنع الانعكاس.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="2"><h3 data-t="details.29">واجهة زجاجية</h3><p data-t="details.30">خزانة عرض بزجاج متصل تحمي الصور.</p></div><div class="dz-pt" role="button" tabindex="0" data-k="3"><h3 data-t="details.31">الروشن</h3><p data-t="details.32">يكمل الروشن من جدار الشاشة.</p></div></div><p class="lead" style="font-size:14px" data-t="details.33">ترتيب الصور يُعتمد من الجهة.</p></div></div>
+</div></section>
+<script>
+for(const d of document.querySelectorAll('.dz-d')){const g=[...d.querySelectorAll('svg>g:not(.hit)')],its=[...d.querySelectorAll('.dz-pt')];let hint;
+ const sel=k=>{clearTimeout(hint);its.forEach((x,i)=>x.classList.toggle('on',i===k));g.forEach((x,i)=>x.classList.toggle('on',i===k))};
+ its.forEach((b,k)=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sel(k)});
+  b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))sel(k)});
+  b.addEventListener('click',()=>{if(!b.querySelector('[contenteditable="true"],[contenteditable="plaintext-only"]'))sel(b.classList.contains('on')&&!matchMedia('(hover:hover)').matches?-1:k)});
+  b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===b){e.preventDefault();sel(k)}})});
+ // المرور على الجزء في الصورة نفسها يرسم حدوده ويضيء اسمه في القائمة
+ for(const h of d.querySelectorAll('.hit>*')){const k=+h.dataset.k;h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sel(k)});h.addEventListener('click',()=>sel(its[k].classList.contains('on')&&!matchMedia('(hover:hover)').matches?-1:k))}
+ d.querySelector('.dz-pic').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')sel(-1)});
+ d.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')sel(-1)});
+ // تلميح مرة واحدة عند الظهور: يُرسم أول جزء ثم يختفي، ليعرف الزائر أن القائمة تتفاعل
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{if(its.some(x=>x.classList.contains('on')))return;sel(0);hint=setTimeout(()=>sel(-1),2400)},900)}},{threshold:.5}).observe(d.querySelector('.dz-pic'))}
+</script>
+
+<!-- LIGHT REVEAL (scroll-linked) -->
+<style>
+.light{height:220vh;background:#17110d}
+.light .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.light .cv{position:absolute;left:50%;top:50%;width:max(100vw,100svh*1920/1080);aspect-ratio:1920/1080;translate:-50% -50%;scale:var(--z,1.1)}
+.light .cv img{position:absolute;inset:0;width:100%;height:100%}
+/* الضوء ينزل من الروشن على الجدران: نسخة مضاءة تنكشف من الأعلى فوق نسخة مظلمة */
+.light .dark{filter:brightness(.16) saturate(.45)}
+.light .lit{--e:calc(var(--ls,0)*125% - 10%);-webkit-mask:linear-gradient(to bottom,#000 calc(var(--e) - 22%),transparent var(--e));mask:linear-gradient(to bottom,#000 calc(var(--e) - 22%),transparent var(--e))}
+.light .wash{position:absolute;left:0;right:0;height:16%;top:-18%;transform:translateY(calc(var(--ls,0)*781.25%));will-change:transform;background:linear-gradient(180deg,transparent,rgba(255,220,170,.16) 50%,transparent);opacity:calc(1 - var(--ls,0))}
+.light .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,17,13,.95) 0%,rgba(23,17,13,.4) 42%,rgba(23,17,13,0) 68%)}
+.light .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vh,90px)}
+.meter{font-size:15px;color:var(--cu2);margin-top:20px;display:flex;gap:12px;align-items:center}
+.meter i{width:180px;height:3px;background:rgba(215,197,169,.25);position:relative}
+.meter i::after{content:"";position:absolute;inset:0;background:var(--cu2);transform-origin:right;transform:scaleX(var(--p,0))}
+</style>
+<section class="light" id="reveal" data-name="الإضاءة"><div class="pin" id="lpin">
+<div class="cv"><img class="dark" src="img/r-angle2.webp" alt="منظور للمتحف يبيّن إضاءة الروشن والصور والشاشة"><img class="lit" src="img/r-angle2.webp" alt=""><i class="wash"></i></div>
+<div class="wrap"><p class="kick" data-t="reveal.1">الإضاءة</p><h2 data-t="reveal.2">ضوء دافئ يبرز الخشب والصور</h2>
+<p class="lead" data-t="reveal.3">المصادر مخفية في الروشن. مرّر للأسفل لتشغيل الإضاءة.</p>
+<div class="meter" aria-hidden="true"><i></i></div></div></div></section>
+
+<!-- LIGHT STUDIO -->
+<style>
+.studio{background:linear-gradient(180deg,#17110d,#241a14 30%,var(--wood))}
+.sg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:clamp(18px,3vw,40px);margin-top:36px;align-items:start}
+.viewer{position:sticky;top:76px;z-index:3}
+.wtabs{display:flex;gap:6px;margin-bottom:12px}
+.wtabs button{background:rgba(247,240,229,.06);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;cursor:pointer;transition:background .3s,color .3s}
+.wtabs button.on{background:var(--cu2);color:var(--deep);border-color:var(--cu2)}
+.frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);border:1px solid var(--line)}
+.scene{position:absolute;inset:0;transition:opacity .6s,filter .5s}
+.scene:not(.on){opacity:0;pointer-events:none}
+.scene>*{position:absolute;pointer-events:none}
+.scene .base{inset:0;width:100%;height:100%}
+.ov{transition:opacity .6s,filter .6s,background .6s}
+.mul{mix-blend-mode:multiply}.scr{mix-blend-mode:screen}.sl{mix-blend-mode:soft-light}
+.badge{position:absolute;bottom:12px;right:12px;z-index:4;font-size:13px;background:rgba(28,20,16,.75);border:1px solid var(--line);padding:5px 12px;border-radius:99px;direction:ltr}
+.ctrl{background:rgba(247,240,229,.04);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:20px}
+.ctrl h3{font:600 15px 'Noto Kufi Arabic';color:var(--cu2);margin-bottom:8px}
+.pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pres button{background:rgba(247,240,229,.05);border:1px solid var(--line);border-radius:8px;padding:10px 4px;font-size:14px;cursor:pointer}
+.pres button.on{border-color:var(--cu2);color:var(--cu2);background:rgba(215,197,169,.08)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(215,197,169,.1);font-size:15px;cursor:pointer}
+.tg input{appearance:none;width:44px;height:24px;border-radius:99px;background:#654831;position:relative;cursor:pointer;transition:background .3s;flex:none;margin:0}
+.tg input::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:var(--cream);transition:transform .3s}
+.tg input:checked{background:var(--cu)}.tg input:checked::after{transform:translateX(-20px)}
+.rg label{display:flex;justify-content:space-between;font-size:15px}
+.rg output{color:var(--cu2);direction:ltr;font-variant-numeric:tabular-nums}
+.rg input{width:100%;margin:10px 0 0;accent-color:var(--cu2)}
+#temp{appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,#FFB866,#FFF1DC 25%,#DDE9FF);margin-top:14px}
+#temp::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);border:3px solid var(--cu)}
+#temp::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--cu)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);direction:ltr;margin-top:4px;position:relative}
+/* 3000K تحت موضعها الفعلي على المنزلق (2700–4000)، مع حساب عرض المقبض 22px */
+.ticks span:nth-child(2){position:absolute;left:calc(11px + (100% - 22px)*.2308);translate:-50%}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-size:12px;color:var(--soft);padding:0}
+.chip i{width:38px;height:38px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--line);transition:border-color .3s}
+.chip.on i{border-color:var(--cu2)}.chip.on{color:var(--cream)}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.sg{grid-template-columns:1fr}.viewer{top:60px;background:var(--deep);padding:8px 0;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px)}}
+
+/* خيار 2: المعاينة بعرض كامل، والتحكم شريط من أربعة أعمدة تحتها */
+
+.studio .sg{grid-template-columns:1fr}
+.studio .viewer{position:relative;top:auto}
+.studio .frame{aspect-ratio:16/8}
+.studio .ctrl{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;align-items:start}
+.studio .ctrl>:nth-child(1){grid-column:1;grid-row:1}
+.studio .ctrl>:nth-child(2){grid-column:2;grid-row:1/3}
+.studio .ctrl>:nth-child(3){grid-column:3;grid-row:1}
+.studio .ctrl>:nth-child(4){grid-column:3;grid-row:2}
+.studio .ctrl>:nth-child(5){grid-column:4;grid-row:1}
+.studio .ctrl>:nth-child(6){grid-column:4;grid-row:2}
+.studio .ctrl>:nth-child(7){grid-column:1;grid-row:2;align-self:end}
+/* شريط المدى يبقى من اليسار لليمين حتى يطابق 2700K ← 4000K */
+.studio .rg input{direction:ltr}
+@media(max-width:900px){.studio .ctrl{grid-template-columns:1fr}.studio .ctrl>*{grid-column:auto!important;grid-row:auto!important}.studio .viewer{position:sticky;top:60px}.studio .frame{aspect-ratio:16/9}}
+</style>
+<section class="band studio" id="studio" data-name="جرّب الإضاءة"><div class="wrap">
+<p class="kick rv" data-t="studio.1">جرّب الإضاءة والألوان</p><h2 class="rv" style="--d:.1s" data-t="studio.2">شغّل الإضاءة واختر الدرجات بنفسك</h2>
+<p class="lead rv" style="--d:.15s" data-t="studio.3">المعاينة تبقى أمامك وأنت تغيّر، وكل تغيير يظهر مباشرة.</p>
+<div class="sg">
+<div class="viewer">
+<div class="wtabs" id="wtabs"><button class="on" data-s="0">جدار الشاشة</button><button data-s="1">جدار القيادات</button></div>
+<div class="frame" id="frame"><div id="scenes"></div><span class="badge" id="badge">3000K · 85%</span></div>
+</div>
+<div class="ctrl">
+<div><h3 data-t="studio.4">مشاهد جاهزة</h3><div class="pres" id="pres"><button data-p="open" class="on">الافتتاح</button><button data-p="eve">مسائي</button><button data-p="day">نهاري</button></div></div>
+<div><h3 data-t="studio.5">مصادر الإضاءة</h3>
+<label class="tg">إضاءة الروشن المخفية<input type="checkbox" data-k="roshan" checked></label>
+<label class="tg" data-only="0">الشاشة<input type="checkbox" data-k="screen" checked></label>
+<label class="tg" data-only="1">إضاءة الإطارات<input type="checkbox" data-k="frames" checked></label>
+</div>
+<div class="rg"><label for="lvl">شدة الإضاءة <output id="lvlO">85%</output></label><input type="range" id="lvl" min="25" max="100" value="85"></div>
+<div class="rg"><label for="temp">حرارة اللون <output id="tempO">3000K</output></label><input type="range" id="temp" min="2700" max="4000" step="100" value="3000"><div class="ticks"><span data-t="studio.6">2700K</span><span data-t="studio.7">3000K</span><span data-t="studio.8">4000K</span></div></div>
+<div><h3 data-t="studio.9">درجة الخشب</h3><div class="chips" id="woodC">
+<button class="chip on" data-v="none"><i style="background:#9A6A42"></i>طبيعي</button>
+<button class="chip" data-v="brightness(.6) saturate(.85) contrast(1.15)"><i style="background:#4A2E1A"></i>جوزي</button>
+<button class="chip" data-v="brightness(1.12) saturate(1.3) sepia(.2)"><i style="background:#C08A52"></i>عسلي</button>
+</div></div>
+<div><h3 data-t="studio.10">لون الجدار</h3><div class="chips" id="wallC">
+<button class="chip on" data-v="none"><i style="background:#D8CBB6"></i>رملي</button>
+<button class="chip" data-v="#FFF8EE"><i style="background:#F3EEE6"></i>أبيض دافئ</button>
+<button class="chip" data-v="#C9C3BA"><i style="background:#ACA79F"></i>حجري</button>
+<button class="chip" data-v="#D9B08A"><i style="background:#C59E78"></i>طيني</button>
+</div></div>
+<button class="reset" id="reset">استعادة الإعدادات المقترحة</button>
+</div>
+</div>
+</div></section>
+
+<!-- MATERIALS -->
+<style>
+/* لوحة عينات: العينات بطاقات متدرجة، والمواصفات عمود بجانبها */
+.board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);margin-top:44px;align-items:center}
+.tiles{display:grid;gap:clamp(14px,2vw,22px)}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(18px,2.6vw,36px)}
+.tile:nth-child(2){translate:clamp(-70px,-4vw,-20px) 0}.tile:nth-child(3){translate:clamp(-140px,-8vw,-40px) 0}
+.tile .s{aspect-ratio:4/3;border-radius:4px;background-size:cover;background-position:center;box-shadow:0 22px 40px -18px rgba(48,35,28,.55),0 2px 0 rgba(255,255,255,.35) inset;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .s{transform:translateY(-6px) rotate(-1deg)}
+.tile h3{font-size:21px}.tile p{color:var(--brown);font-size:15px;margin-top:4px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(56px,9vh,90px);border-top:1px solid rgba(101,72,49,.15);padding-top:30px}
+.specs b{display:block;font:300 clamp(30px,3.2vw,44px)/1.1 'Noto Kufi Arabic';color:var(--cu);direction:ltr;text-align:right}
+.specs p{color:var(--brown);font-size:15px;margin-top:4px}
+
+.board .specs{grid-template-columns:1fr;margin:0;border-top:0;padding:0 clamp(24px,3vw,40px) 0 0;border-right:1px solid rgba(101,72,49,.2);gap:clamp(22px,3.4vh,36px)}
+@media(max-width:860px){.board{grid-template-columns:1fr}.tile:nth-child(n){translate:none}.board .specs{border-right:0;padding:0;border-top:1px solid rgba(101,72,49,.2);padding-top:28px}}
+@media(max-width:760px){.specs{grid-template-columns:1fr}}
+</style>
+<section class="band sandy" id="materials" data-name="الخامات"><div class="wrap">
+<p class="kick rv" data-t="materials.1">الخامات والمواصفات</p><h2 class="rv" style="--d:.1s" data-t="materials.2">ثلاث خامات فقط، متناسقة</h2>
+<div class="board">
+<div class="tiles">
+<div class="tile rv" style="--d:0.0s"><div class="s" style="background-image:url(img/tex-wood.webp)"></div><div><h3 data-t="materials.3">خشب بني</h3><p data-t="materials.4">للروشن والأعمدة والإطارات.</p></div></div>
+<div class="tile rv" style="--d:0.1s"><div class="s" style="background:radial-gradient(110% 90% at 25% 15%,#A68A68 0%,#654831 45%,#30231C 100%)"></div><div><h3 data-t="materials.5">بني خشبي مطفي</h3><p data-t="materials.6">للتفاصيل.</p></div></div>
+<div class="tile rv" style="--d:0.2s"><div class="s" style="background:radial-gradient(110% 90% at 25% 15%,#F7F0E5 0%,#D7C5A9 55%,#C2AD8C 100%)"></div><div><h3 data-t="materials.7">جدار رملي مطفي</h3><p data-t="materials.8">خلف الشاشة والصور، بلا لمعان.</p></div></div>
+</div>
+<div class="specs rv">
+<div><b data-t="materials.9">3000K</b><h3 data-t="materials.10">ضوء دافئ</h3><p data-t="materials.11">يبرز الخشب ودرجات الصور.</p></div>
+<div><b data-t="materials.12">CRI 90+</b><h3 data-t="materials.13">ألوان صادقة</h3><p data-t="materials.14">الصور تظهر بألوانها الحقيقية.</p></div>
+<div><h3 data-t="materials.16">إضاءة مخفية</h3><p data-t="materials.17">بزوايا تمنع الوهج والانعكاس على الزجاج.</p></div>
+</div>
+</div>
+</div></section>
+
+<!-- GALLERY -->
+<style>
+.gal{background:var(--deep)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.gbtn{display:flex;gap:10px;margin-inline-start:auto}
+.gbtn button{width:48px;height:48px;border-radius:50%;border:1px solid var(--cu2);background:none;font-size:20px;cursor:pointer;transition:background .3s}
+.gbtn button:hover{background:var(--cu)}
+/* عارض ومصغرات: منظر كبير يتبدل بتلاشٍ، والمناظير الخمسة مصغرات تحته */
+.gview{margin-top:36px}
+#gstage{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;touch-action:pan-y;user-select:none}
+#gstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+#gstage img.on{opacity:1}
+.gcaps{display:grid;margin-top:14px}
+.gcaps figcaption{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;color:var(--soft);font-size:15px;display:flex;gap:10px}
+.gcaps figcaption.on{opacity:1;visibility:visible}
+.gcaps figcaption b{color:var(--cu2);font-weight:500;direction:ltr}
+.gth{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.gth button{padding:0;border:0;background:none;cursor:pointer;border-radius:4px;overflow:hidden;opacity:.45;transition:opacity .3s;position:relative}
+.gth button::after{content:"";position:absolute;inset:0;border:2px solid transparent;border-radius:4px;transition:border-color .3s}
+.gth button[aria-current=true]{opacity:1}.gth button[aria-current=true]::after{border-color:var(--cu2)}
+.gth button:hover{opacity:.85}
+.gth img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:700px){.gth{gap:6px}}
+</style>
+<section class="band gal" id="views" data-name="المناظير"><div class="wrap ghead">
+<div><p class="kick rv" data-t="views.1">المناظير</p><h2 class="rv" style="--d:.1s" data-t="views.2">المتحف من الداخل</h2></div>
+<div class="gbtn"><button id="gp" aria-label="السابق">→</button><button id="gn" aria-label="التالي">←</button></div></div>
+<div class="wrap gview rv"><div id="gstage"><img src="img/r-angle1.webp" alt="التقاء الجدارين في الركن" draggable="false"><img src="img/r-angle2.webp" alt="جدار الشاشة من الزاوية" draggable="false" loading="lazy"><img src="img/r-front.webp" alt="جدار الشاشة من الأمام" draggable="false" loading="lazy"><img src="img/r-portraits.webp" alt="جدار القيادات من الأمام" draggable="false" loading="lazy"><img src="img/r-roshan.webp" alt="تفصيل الروشن عند الركن" draggable="false" loading="lazy"></div><div class="gcaps"><figcaption data-t="views.3"><b>01</b>التقاء الجدارين في الركن</figcaption><figcaption data-t="views.4"><b>02</b>جدار الشاشة من الزاوية</figcaption><figcaption data-t="views.5"><b>03</b>جدار الشاشة من الأمام</figcaption><figcaption data-t="views.6"><b>04</b>جدار القيادات من الأمام</figcaption><figcaption data-t="views.7"><b>05</b>تفصيل الروشن عند الركن</figcaption></div><div class="gth"><button aria-label="التقاء الجدارين في الركن"><img src="img/r-angle1.webp" alt="" loading="lazy"></button><button aria-label="جدار الشاشة من الزاوية"><img src="img/r-angle2.webp" alt="" loading="lazy"></button><button aria-label="جدار الشاشة من الأمام"><img src="img/r-front.webp" alt="" loading="lazy"></button><button aria-label="جدار القيادات من الأمام"><img src="img/r-portraits.webp" alt="" loading="lazy"></button><button aria-label="تفصيل الروشن عند الركن"><img src="img/r-roshan.webp" alt="" loading="lazy"></button></div></div></section>
+
+<!-- MODEL: المجسّم — جولة بالتمرير بين المناظر، وبكرة جانبية للتنقل -->
+<style>
+.md{position:relative;height:340vh;background:#17110d}
+.md-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+/* المجسّم يأخذ المساحة يسار البكرة، والبكرة في عمود خاص بها فلا تغطيه */
+.md{--wc:clamp(270px,22vw,340px)}
+.md-fb{display:none;position:absolute;inset:0 var(--wc) 0 0;width:calc(100% - var(--wc));height:100%;object-fit:cover}.md.fb .md-fb{display:block}
+.md-ld{position:absolute;left:calc((100% - var(--wc))/2);top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(215,197,169,.2);border-top-color:var(--cu2);animation:md-sp 1s linear infinite;transition:opacity .6s}
+.md:has(canvas.ok) .md-ld,.md.fb .md-ld{opacity:0;animation:none}
+@keyframes md-sp{to{transform:rotate(1turn)}}
+@media(max-width:760px){.md-ld{left:50%;top:calc(236px + (100% - 436px)/2)}.md-fb{inset:236px 0 200px;width:100%;height:calc(100% - 436px)}}
+.md-pin canvas{position:absolute;inset:0 var(--wc) 0 0;display:block;width:calc(100% - var(--wc));height:100%;opacity:0;transition:opacity 1.2s}.md-pin canvas.ok{opacity:1}
+/* عمود يمين للبكرة والنص، يفصله عن المجسّم خط خفيف */
+.md-pin::after{content:"";position:absolute;top:0;bottom:0;right:var(--wc);width:1px;background:rgba(215,197,169,.12);pointer-events:none}
+.md-tx{position:absolute;right:24px;bottom:9vh;width:calc(var(--wc) - 48px);z-index:2;color:var(--cream)}
+.md-s{position:absolute;bottom:0;right:0;width:100%;opacity:0;filter:blur(4px);transition:opacity .6s,filter .6s;pointer-events:none}
+.md-s.on{opacity:1;filter:none;pointer-events:auto}.md-s .kick{margin-bottom:8px}
+.md-s h2{font-size:clamp(34px,3.2vw,46px)}.md-s h3{font-size:clamp(22px,1.9vw,28px)}.md-s p{color:#d8c8b0;margin-top:10px;font-size:15px}
+/* بكرة المحطات: أسطوانة تدور مع التمرير، تُسحب للأعلى والأسفل أو يُضغط اسم المحطة */
+.md-wh{position:absolute;right:calc((var(--wc) - 178px)/2);top:50%;translate:0 -50%;z-index:3;width:178px;height:280px;top:40%;perspective:560px;touch-action:none;user-select:none;cursor:grab;-webkit-mask:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+.md-wh:active{cursor:grabbing}
+.md-wh{background:radial-gradient(closest-side,rgba(23,17,13,.6),transparent)}
+.md-wh::before{content:"";position:absolute;left:0;right:0;top:50%;height:48px;translate:0 -50%;border-radius:14px;background:rgba(23,17,13,.62);border:1px solid rgba(215,197,169,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.md-wh button{position:absolute;left:0;right:0;top:50%;height:48px;margin-top:-24px;border:0;background:none;color:var(--cream);font:600 16px/48px 'Noto Kufi Arabic',sans-serif;white-space:nowrap;cursor:inherit;backface-visibility:hidden;text-shadow:0 1px 8px rgba(0,0,0,.7);will-change:transform,opacity}
+.md-wh button:focus-visible{outline:2px solid var(--cu2);outline-offset:-4px;border-radius:12px}
+@media(max-width:760px){.md-pin canvas{inset:236px 0 200px;width:100%;height:calc(100% - 436px)}.md-wh{width:150px;height:170px;right:6px;top:62px;translate:none}.md-wh button{font-size:14px}}
+@media(max-width:760px){.md-tx{bottom:40px;left:18px;right:18px;width:auto}.md-pin::after{display:none}.md-s h3{font-size:24px}.md-s p{font-size:16px}}
+</style>
+<section class="md" id="model" data-name="المجسّم"><div class="md-pin">
+<canvas id="mdcv" aria-label="مجسّم المتحف ثلاثي الأبعاد"></canvas><img class="md-fb" src="img/r-angle1.webp" alt="التقاء الجدارين في الركن" loading="lazy"><i class="md-ld" aria-hidden="true"></i>
+<div class="md-tx">
+<div class="md-s on"><h2 data-t="model.1">المجسّم</h2></div>
+<div class="md-s"><p class="kick" data-t="model.2">جدار الشاشة</p><h3 data-t="model.3">أول ما يراه الزائر</h3><p data-t="model.4">في قلب الجدار، تعرض محتوى الأمن العام.</p></div>
+<div class="md-s"><p class="kick" data-t="model.5">جدار القيادات</p><h3 data-t="model.6">صور القيادات</h3><p data-t="model.7">ثلاث صور بمقاس واحد على خط واحد، وتحتها رف خشبي.</p></div>
+<div class="md-s"><p class="kick" data-t="model.8">الروشن</p><h3 data-t="model.9">الامتداد</h3><p data-t="model.10">يمتد من جدار إلى جدار بدون انقطاع.</p></div>
+<div class="md-s"><p class="kick" data-t="model.11">المتحف</p><h3 data-t="model.12">طابع جدة</h3><p data-t="model.13">فن الروشن الحجازي يجمع الجدارين، ويعطي المتحف طابع المكان.</p></div>
+</div>
+<div class="md-wh" role="group" aria-label="محطات المجسّم"><button>المجسّم</button><button>جدار الشاشة</button><button>جدار القيادات</button><button>الروشن</button><button>المتحف</button></div>
+</div></section>
+<script>
+// يُحمَّل المجسّم (حوالي 4 ميجابايت) فقط عند الاقتراب من القسم
+(()=>{const md=document.getElementById('model'),cv=document.getElementById('mdcv');
+const K=['all','screen','leaders','roshan','all'];
+const ss=[...md.querySelectorAll('.md-s')],wh=md.querySelector('.md-wh'),ds=[...wh.children],S=.6;
+// كل محطة تأخذ 60٪ من ارتفاع الشاشة في التمرير
+const Q=()=>Math.min(Math.max(-md.getBoundingClientRect().top/(innerHeight*S),0),4);
+const goQ=(q,smooth)=>scrollTo({top:md.offsetTop+q*innerHeight*S,behavior:smooth?'smooth':'instant'});
+let drag=null;
+ds.forEach((d,i)=>d.onclick=()=>{if(!drag?.moved)goQ(i,true)});
+wh.onpointerdown=e=>{drag={y:e.clientY,q:Q(),moved:false};wh.setPointerCapture(e.pointerId)};
+wh.onpointermove=e=>{if(!drag)return;const dy=e.clientY-drag.y;if(Math.abs(dy)>4)drag.moved=true;if(drag.moved)goQ(Math.min(Math.max(drag.q-dy/48,0),4),false)};
+// الضغط بلا سحب: ينتقل إلى الاسم الذي تحت الإصبع (بُعد الأسماء عن المنتصف حوالي 54 بكسل)
+wh.onpointerup=e=>{if(!drag)return;const r=wh.getBoundingClientRect();goQ(Math.min(Math.max(Math.round(drag.moved?Q():Q()+(e.clientY-r.top-r.height/2)/54),0),4),true);setTimeout(()=>drag=null)};
+wh.onpointercancel=()=>{drag=null};
+const sync=()=>{const q=Q(),n=Math.round(q);ss.forEach((s,j)=>s.classList.toggle('on',j===n));ds.forEach((d,i)=>{const k=i-q;d.style.transform=`rotateX(${-k*34}deg) translateZ(96px)`;d.style.opacity=Math.max(0,1-Math.abs(k)*.33);d.style.color=i===n?'var(--cream)':'var(--soft)';d.toggleAttribute('aria-current',i===n)})};
+addEventListener('scroll',sync,{passive:true});
+// إذا توقف التمرير بين محطتين تكمل البكرة إلى أقرب محطة
+let snapT;addEventListener('scroll',()=>{clearTimeout(snapT);snapT=setTimeout(()=>{if(drag)return;const q=Q(),n=Math.round(q);if(q>0&&q<4&&Math.abs(q-n)>.02)goQ(n,true)},180)},{passive:true});addEventListener('resize',sync);sync();
+// السهمان أعلى وأسفل يحرّكان البكرة محطة محطة ما دام القسم مثبّتًا على الشاشة
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,[contenteditable]'))return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d)return;
+  const r=md.getBoundingClientRect();if(r.top>80||r.bottom<innerHeight-2)return;const n=Math.round(Q())+d;if(n<0||n>4)return;e.preventDefault();goQ(n,true)});
+const load=src=>new Promise(r=>{const e=document.createElement('script');e.src=src;e.onload=r;document.body.append(e)});
+// يبدأ التحميل في وقت فراغ الصفحة بعد فتحها، أو عند الاقتراب من القسم، أيهما أسبق
+let started=false;const start=async()=>{if(started)return;started=true;io.disconnect();
+ try{ const A='three/addons/',[THREE,{GLTFLoader},{OrbitControls},{RoomEnvironment},{MeshoptDecoder},{RectAreaLightUniformsLib}]=await Promise.all(['three',A+'loaders/GLTFLoader.js',A+'controls/OrbitControls.js',A+'environments/RoomEnvironment.js',A+'libs/meshopt_decoder.module.js',A+'lights/RectAreaLightUniformsLib.js'].map(u=>import(u)));
+ window.P3D={THREE,GLTFLoader,OrbitControls,RoomEnvironment,RectAreaLightUniformsLib};window.MeshoptDecoder=MeshoptDecoder;
+ await load('pav.js');await load('v3d.js');
+ V3D(cv,v=>{const c=v.ctl;c.enabled=false;c.autoRotate=false;c.enableDamping=false;v.auto=false;
+  const up=()=>{const q=Q(),i=Math.min(Math.floor(q),3),u=q-i;
+   v.mix(K[i],K[i+1],Math.min(Math.max((u-.12)/.76,0),1))};
+  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})}
+ catch(e){md.classList.add('fb')}}; // إذا فشل التحميل أو لم يدعم الجهاز العرض الثلاثي تظهر صورة المشروع
+const io=new IntersectionObserver(en=>{if(en[0].isIntersecting)start()},{rootMargin:'150% 0px'});io.observe(md);
+addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(start,{timeout:4000}));
+})();
+</script>
+
+<!-- END: الخاتمة (2ب): نافذة الروشن ترسم نفسها فوق صورة الروشن الخافتة، و«الأمن العام» بنفس كتابة الغلاف -->
+<style>
+.en{--cv-tw:clamp(130px,12vw,260px);--cv-tile:var(--cv-tw) calc(var(--cv-tw)*2.1);position:relative;min-height:calc(100svh - 78px);display:grid;place-items:center;align-content:center;gap:clamp(24px,4vh,44px);overflow:hidden;background:#0f0b08;padding:110px 0 50px;animation:cv-drift 34s ease-in-out infinite alternate}
+.en>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.7);transform:scale(1.04);transition:transform 6s cubic-bezier(.2,.7,.2,1),filter 2.4s}
+.en.in>img{transform:none;filter:brightness(.42) saturate(.8)}
+.en::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at 50% 50%,transparent,rgba(15,11,8,.75))}
+.en>svg,.en-t{position:relative;z-index:1}
+.en>svg{width:clamp(120px,13vw,190px);height:auto;aspect-ratio:80/124;color:var(--cu2)}
+.en>svg path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.5,0,.2,1)}
+.en>svg g path{transition-delay:.9s;transition-duration:2s}
+.en.in>svg path{stroke-dashoffset:0}
+.en.in>svg{filter:drop-shadow(0 0 18px rgba(215,197,169,.3));transition:filter 2s 2.6s}
+.en-t{text-align:center;color:var(--cream)}
+.en-t>*{opacity:0;transform:translateY(24px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1) 2s,transform 1.1s cubic-bezier(.2,.7,.2,1) 2s}
+.en.in .en-t>*{opacity:1;transform:none}.en.in .en-t>:nth-child(2){transition-delay:2.15s}.en.in .en-t>:nth-child(3){transition-delay:2.3s}
+.en-k{display:block;font-weight:500;font-size:clamp(18px,2vw,30px);color:var(--cu2)}
+.en-m{display:flex;align-items:center;justify-content:center;gap:18px;font-weight:500;font-size:clamp(18px,2vw,32px);color:var(--cu2)}
+.en-m::before,.en-m::after{content:"";display:block;height:2px;width:clamp(50px,6vw,110px);background:linear-gradient(90deg,transparent,#D7C5A9)}
+.en-m::before{background:linear-gradient(270deg,transparent,#D7C5A9)}
+/* «الأمن العام» بنفس تنسيق الغلاف: حروف رملية عليها ظل شبكة الروشن، وتنكشف بمسح */
+.en-h{position:relative;margin:.04em 0 .14em;font:900 clamp(58px,10.4vw,210px)/1 'Noto Kufi Arabic',sans-serif;text-wrap:nowrap}
+.en-h span{display:block;white-space:nowrap}
+.en-base{color:#BFA888;filter:drop-shadow(0 22px 34px rgba(8,5,3,.7));clip-path:inset(-50% -10% -70% 100%)}
+.en-lit{position:absolute;inset:0;color:transparent;background:var(--cv-light-text) var(--cv-dx) calc(var(--cv-dx)*.5)/var(--cv-tile);-webkit-background-clip:text;background-clip:text;
+ -webkit-mask:linear-gradient(255deg,#000 30%,rgba(0,0,0,.6) 100%);mask:linear-gradient(255deg,#000 30%,rgba(0,0,0,.6) 100%);clip-path:inset(-50% -10% -70% 100%)}
+.en.in .en-base{animation:cv-sweep 2.2s 2s cubic-bezier(.55,0,.15,1) forwards}
+.en.in .en-lit{animation:cv-sweep 2.6s 2.5s cubic-bezier(.55,0,.15,1) forwards}
+@media(max-width:760px){.en-h{font-size:12.4vw}}
+@media(prefers-reduced-motion:reduce){.en-base,.en-lit{clip-path:none}.en-t>*{opacity:1;transform:none}.en>svg path{stroke-dashoffset:0}}
+</style>
+<section class="en rv" id="end" data-name="الخاتمة" aria-label="الخاتمة: مقترح متحف الأمن العام، مقر جدة"><img src="img/r-roshan.webp" alt="" aria-hidden="true" loading="lazy"><svg viewBox="0 0 80 124" aria-hidden="true"><g clip-path="url(#arch)" fill="none" stroke="currentColor" stroke-width="3.2"><path pathLength="1" d="M-80 0l170 170M-60 0l170 170M-40 0l170 170M-20 0l170 170M0 0l170 170M20 0l170 170M40 0l170 170M60 0l170 170"/><path pathLength="1" d="M160 0L-10 170M140 0L-30 170M120 0L-50 170M100 0L-70 170M80 0L-90 170M60 0L-110 170M40 0L-130 170"/></g><path pathLength="1" d="M6 118V38L40 6L74 38V118Z" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+<div class="en-t"><span class="en-k" data-t="end.1">مقترح متحف</span><h2 class="en-h" aria-label="الأمن العام"><span class="en-base" aria-hidden="true">الأمـــن العـــام</span><span class="en-lit" aria-hidden="true">الأمـــن العـــام</span></h2><div class="en-m"><span data-t="end.2">مقر جدة</span></div></div>
+</section>
+<script>
+{
+const d1=[...Array(14)].map((_,k)=>`M${-140+k*20} 0l220 220`).join(''),d2=[...Array(14)].map((_,k)=>`M${220-k*20} 0L${-k*20} 220`).join(''),P='M8 146V40L45 8L82 40V146Z';
+const tile=(fill,blur)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='150' viewBox='0 0 90 150' preserveAspectRatio='none'><defs><clipPath id='c'><path d='${P}'/></clipPath><filter id='f'><feGaussianBlur stdDeviation='${blur}'/></filter><mask id='k'><rect width='90' height='150' fill='white'/><g filter='url(%23f)'><g clip-path='url(%23c)' stroke='black' stroke-width='4' fill='none'><path d='${d1}'/><path d='${d2}'/></g><path d='${P}' fill='none' stroke='black' stroke-width='6'/></g></mask></defs><rect width='90' height='150' fill='${fill}' mask='url(%23k)'/></svg>")`;
+document.getElementById('end').style.setProperty('--cv-light-text',tile('%23F7F0E5',1.2));
+}
+</script>
+
+<!-- FOOTER -->
+<style>
+.foot{background:var(--deep);color:var(--soft);font-size:14px;padding:26px max(5vw,18px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+<footer class="foot"><span data-t="footer.1">متحف الأمن العام · مقر جدة</span><span data-t="footer.2">التصميم المقترح للمتحف</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// reveal + counters
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const t=e.target;t.classList.add('in');io.unobserve(t);
+  for(const b of t.querySelectorAll('b[data-c]')){const to=+b.dataset.c,u=b.dataset.u||'',t0=performance.now();const f=n=>{if(b.isContentEditable)return;const k=Math.min(1,(n-t0)/1400);b.textContent=Math.round(to*(1-Math.pow(1-k,3)))+u;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// hover sync between list rows and markers
+
+// scroll-driven: progress, nav, tour camera, light reveal
+const bar=$('bar'),links=[...document.querySelectorAll('#nav a')],secs=[...document.querySelectorAll('section[data-name]')];
+const tour=$('tour'),cam=$('cam'),stage=$('stage'),txs=[...document.querySelectorAll('.tx')];
+// مؤشر الجولة: زر لكل محطة باسم عنوانها، يمتلئ مع التمرير
+const tbtn=txs.map((t,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.querySelector('h2').textContent);b.append(document.createElement('i'));
+  b.onclick=()=>scrollTo({top:tour.offsetTop+(tour.offsetHeight-innerHeight)*(i+.5)/5,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('tind').append(b);return b});
+const shots=[[1,50,50],[1.9,74,18],[1.8,68,55],[1.75,30,50],[2.2,91,57]];
+const lpin=$('lpin'),reveal=$('reveal');
+const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+let step=-1;
+function frame(){
+  const H=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${H>0?scrollY/H:0})`;
+  let cur=null;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;
+  const map={reveal:'studio'};links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(map[cur]||cur)));
+  const tp=prog(tour),k=Math.min(4,Math.floor(tp*5)),tf=Math.min(1,tp*5-k);
+  tbtn.forEach((b,i)=>{b.style.setProperty('--f',i<k?1:i===k?tf.toFixed(3):0);b.classList.toggle('done',i<k);b.classList.toggle('on',i===k);b.toggleAttribute('aria-current',i===k)});
+  if(k!==step){step=k;const[z,x,y]=shots[k];cam.style.transformOrigin=`${x}% ${y}%`;cam.style.transform=`scale(${z})`;cam.style.setProperty('--z',z);
+    stage.style.setProperty('--sx',x+'%');stage.style.setProperty('--sy',y+'%');stage.classList.toggle('on',k>0);
+    txs.forEach((t,i)=>t.classList.toggle('on',i===k))}
+  const q=prog(reveal),t=Math.min(1,.06+q*1.02),ls=t*t*(3-2*t);
+  lpin.style.setProperty('--ls',ls.toFixed(3));lpin.style.setProperty('--z',(1.1-.08*q).toFixed(3));lpin.style.setProperty('--p',ls.toFixed(3));
+}
+let rq=0;addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;frame()})},{passive:true});addEventListener('resize',frame);frame();
+
+// presenter keys: ← next stop, → previous (tour advances part by part)
+function stops(){const out=[];for(const s of secs){const t=s.offsetTop;if(s===tour)for(let i=0;i<5;i++)out.push(t+(s.offsetHeight-innerHeight)*(i+.5)/5);else if(s===reveal)out.push(t,t+s.offsetHeight-innerHeight);else if(s.id==='model')for(let i=0;i<5;i++)out.push(t+innerHeight*.6*i);else out.push(Math.max(0,t-60))}return out}
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return;
+  // الأرقام 1-9 تنقل إلى أقسام الشريط بالترتيب، وF لملء الشاشة (e.code يعمل مع لوحة المفاتيح العربية أيضًا)
+  const n=/^Digit([1-9])$/.exec(e.code);if(n){const l=links[n[1]-1];if(l){e.preventDefault();l.click()}return}
+  if(e.code==='KeyF'){const f=document.getElementById('fs');if(!f.hidden){e.preventDefault();f.click()}return}
+  // PageDown وPageUp لريموت العروض
+  const d=e.key==='ArrowLeft'||e.key==='PageDown'?1:e.key==='ArrowRight'||e.key==='PageUp'?-1:0;if(!d)return;e.preventDefault();
+  const st=stops(),y=scrollY;const t=d>0?st.find(v=>v>y+8):[...st].reverse().find(v=>v<y-8);if(t!=null)scrollTo({top:t,behavior:'smooth'})});
+
+// ---------- light studio ----------
+// regions in % of each front render [left, top, width, height]
+const R={
+  s:{img:'img/r-front.webp',band:[0,9.5,100,15.4],wall:[7,25,92.3,71],woods:[[0,9.5,100,15.4],[7.6,25.5,7.5,69],[84.9,25.5,7.6,69]],screen:[18.8,34.8,62.4,47.2]},
+  p:{img:'img/r-portraits.webp',band:[4.5,7.6,95.5,16.3],wall:[4.6,23.9,91,74],woods:[[4.5,7.6,95.5,16.3]],frames:[[16.4,34.8,18,36.7],[41.25,34.8,17.7,36.7],[65.8,34.8,18,36.7]]}
+};
+const bx=r=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
+const pos=(a,b)=>b>=100?0:a/(100-b)*100;
+const crop=(src,r,cls)=>`<div class="${cls}" style="${bx(r)};background:url(${src}) ${pos(r[0],r[2])}% ${pos(r[1],r[3])}%/${10000/r[2]}% ${10000/r[3]}% no-repeat"></div>`;
+function scene(d,i){
+  const src=d.img,b=d.band;
+  let h=`<img class="base" src="${src}" alt="">`;
+  h+=`<div class="ov mul tone" style="${bx(d.wall)}"></div>`;
+  h+=d.woods.map(r=>crop(src,r,'ov wd')).join('');
+  if(d.screen)h+=crop(src,d.screen,'ov');
+  if(d.frames)h+=d.frames.map(r=>crop(src,r,'ov')).join('');
+  // roshan cove: off = darken band and the wash beneath it; on = warm line under the band
+  h+=`<div class="ov mul" data-l="roshan" style="left:0;right:0;top:${b[1]}%;height:${b[3]+16}%;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.82) ${b[3]/(b[3]+16)*100}%,transparent)"></div>`;
+  h+=`<div class="ov scr" data-on="roshan" style="left:${b[0]}%;width:${b[2]}%;top:${b[1]+b[3]-1}%;height:14%;background:linear-gradient(180deg,rgba(255,196,120,.55),rgba(255,180,100,.12) 40%,transparent)"></div>`;
+  if(d.cols)for(const c of d.cols){h+=`<div class="ov mul" data-l="cols" style="${bx(c)};background:rgba(0,0,0,.75)"></div><div class="ov scr" data-on="cols" style="${bx(c)};background:radial-gradient(70% 45% at 50% 42%,rgba(255,190,110,.45),transparent 75%)"></div>`}
+  if(d.screen)h+=`<div class="ov" data-l="screen" style="${bx(d.screen)};background:linear-gradient(155deg,#1b1b1b 0%,#050505 45%,#111 100%)"></div>`;
+  if(d.frames)for(const r of d.frames){h+=`<div class="ov mul" data-l="frames" style="${bx(r)};background:rgba(0,0,0,.72)"></div><div class="ov scr" data-on="frames" style="left:${r[0]-3}%;top:${r[1]-11}%;width:${r[2]+6}%;height:${r[3]+16}%;background:radial-gradient(60% 55% at 50% 18%,rgba(255,214,160,.42),transparent 72%)"></div>`}
+  h+=`<div class="ov sl grade" style="inset:0"></div>`;
+  return `<div class="scene${i?'':' on'}" data-s="${i}">${h}</div>`;
+}
+$('scenes').innerHTML=scene(R.s,0)+scene(R.p,1);
+const DEF={roshan:true,cols:true,screen:true,frames:true,lvl:85,temp:3000,wood:'none',wall:'none'};
+const PRE={open:{lvl:85,temp:3000,roshan:true,cols:true,screen:true,frames:true},eve:{lvl:45,temp:2700,roshan:true,cols:true,screen:true,frames:true},day:{lvl:100,temp:4000,roshan:false,cols:false,screen:true,frames:true}};
+const st={...DEF};let wall=0;
+function apply(){
+  const sc=document.querySelectorAll('.scene');
+  sc.forEach(s=>{
+    for(const k of['roshan','cols','screen','frames']){s.querySelectorAll(`[data-l="${k}"]`).forEach(e=>e.style.opacity=st[k]?0:1);s.querySelectorAll(`[data-on="${k}"]`).forEach(e=>e.style.opacity=st[k]?1:0)}
+    s.querySelectorAll('.wd').forEach(e=>e.style.filter=st.wood);
+    s.querySelectorAll('.tone').forEach(e=>{e.style.background=st.wall==='none'?'transparent':st.wall});
+    const t=st.temp,g=s.querySelector('.grade');
+    g.style.background=t<3000?`rgba(255,130,30,${((3000-t)/300*.7).toFixed(2)})`:t>3000?`rgba(110,160,255,${((t-3000)/1000*.42).toFixed(2)})`:'transparent';
+    const warm=t<3000?(3000-t)/300:0,cool=t>3000?(t-3000)/1000:0;
+    s.style.filter=`brightness(${(.3+.75*st.lvl/100).toFixed(2)}) sepia(${(warm*.18).toFixed(2)}) saturate(${(1-cool*.15).toFixed(2)})`;
+  });
+  sc.forEach(s=>s.classList.toggle('on',+s.dataset.s===wall));
+  document.querySelectorAll('[data-only]').forEach(l=>l.style.display=+l.dataset.only===wall?'':'none');
+  document.querySelectorAll('.tg input').forEach(i=>i.checked=st[i.dataset.k]);
+  $('lvl').value=st.lvl;$('temp').value=st.temp;$('lvlO').textContent=st.lvl+'%';$('tempO').textContent=st.temp+'K';$('badge').textContent=`${st.temp}K · ${st.lvl}%`;
+  for(const[id,key]of[['woodC','wood'],['wallC','wall']])$(id).querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===st[key]));
+}
+const unPre=()=>$('pres').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+document.querySelectorAll('.tg input').forEach(i=>i.onchange=()=>{st[i.dataset.k]=i.checked;unPre();apply()});
+$('lvl').oninput=e=>{st.lvl=+e.target.value;unPre();apply()};$('temp').oninput=e=>{st.temp=+e.target.value;unPre();apply()};
+for(const[id,key]of[['woodC','wood'],['wallC','wall']])$(id).querySelectorAll('.chip').forEach(c=>c.onclick=()=>{st[key]=c.dataset.v;apply()});
+$('pres').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('pres').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));Object.assign(st,PRE[b.dataset.p]);apply()});
+$('wtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('wtabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));wall=+b.dataset.s;apply()});
+$('reset').onclick=()=>{Object.assign(st,DEF);$('pres').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===0));apply()};
+apply();
+
+// gallery
+{const stg=$('gstage'),im=[...stg.querySelectorAll('img')],cp=[...document.querySelectorAll('.gcaps figcaption')],th=[...document.querySelectorAll('.gth button')];let gi=0;
+ const go=n=>{gi=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===gi));cp.forEach((x,k)=>x.classList.toggle('on',k===gi));th.forEach((x,k)=>x.setAttribute('aria-current',k===gi))};
+ $('gn').onclick=()=>go(gi+1);$('gp').onclick=()=>go(gi-1);th.forEach((b,k)=>b.onclick=()=>go(k));
+ // السحب على الجوال
+ let x0=null;stg.addEventListener('pointerdown',e=>x0=e.clientX);stg.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)go(gi+(d>0?1:-1))});
+ // الأسهم تبدّل المنظر فقط والتركيز داخل القسم، فلا تتعارض مع أسهم التنقل بين الأقسام
+ $('views').addEventListener('keydown',e=>{if(e.target.closest('[contenteditable]'))return;const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();go(gi+d)});
+ go(0)}
+}
+</script>
+
+<style>.off,.off *{animation-play-state:paused!important}</style>
+<script>{const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));['hero','end'].forEach(id=>po.observe(document.getElementById(id)))}</script>
+</body>
+</html>
